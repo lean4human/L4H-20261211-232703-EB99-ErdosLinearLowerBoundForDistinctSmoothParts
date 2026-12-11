@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $m$ and $k$, let $a_m(k)$ be the largest divisor of $m$ whose prime factors are all at most $k$. Equivalently,\n$$\na_m(k)=\\prod_{\\substack{p\\mid m,\\ p\\le k\\\\p\\text{ prime}}} p^{v_p(m)}.\n$$\nHere $v_p(m)$ is the exponent of $p$ in $m$, and the empty product is $1$.",
+      "id": "smooth-part-definition",
+      "lean_fragment": "def erdosSmoothPart (k m : ℕ) : ℕ :=\n  (m.primeFactors.filter (fun p => p ≤ k)).prod (fun p => p ^ m.factorization p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is there an absolute constant $c>0$ such that the bound\n$$\n\\left|\\{a_{n+i}(k):1\\le i\\le k\\}\\right|>ck\n$$\nholds for every pair of integers $n>k\\ge 1$?",
+      "id": "uniform-positive-constant",
+      "lean_fragment": "∃ c : ℝ, 0 < c ∧\n    ∀ n k : ℕ, 0 < k → k < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\left|\\{a_{n+i}(k):1\\le i\\le k\\}\\right|>ck\n$$",
+      "id": "strict-distinct-count",
+      "lean_fragment": "c * (k : ℝ) <\n        (((Finset.Icc 1 k).image (fun i => erdosSmoothPart k (n + i))).card : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f94ae3dda96e0c1ba554fc9e96a7cc03304d4917",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the smooth part as a product of full prime powers and counts distinct values by taking the image of the finite index interval. It expresses the same strict bound uniformly over all admissible blocks.",
+      "credit": "Paul Erdős states the conjecture on page 355 of his 1985 paper and cites his 1981 article in the third reference. He reports a lower bound of the order of the square root of the block length times its logarithm.",
+      "motivation": "Erdős asks whether a block of consecutive integers always yields a fixed positive proportion of distinct smooth parts when the prime cutoff equals the length of the block.",
+      "statement": "Is there an absolute constant $c>0$ such that the bound\n$$\n\\left|\\{a_{n+i}(k):1\\le i\\le k\\}\\right|>ck\n$$\nholds for every pair of integers $n>k\\ge 1$?",
+      "title": "Erdős’s linear lower bound conjecture for distinct smooth parts"
+    },
+    "zh": {
+      "contribution": "形式化目标以符合阈值的素数完整幂次的乘积定义光滑部分，再用有限下标区间的像集去重计数，以同一个常数给出适用于所有允许区间的严格下界。",
+      "credit": "保罗·埃尔德什在一九八五年论文第三百五十五页陈述此猜想，并在第三条参考文献指向自己一九八一年的文章。他报告的部分结果以区间长度的平方根乘其对数为量级。",
+      "motivation": "埃尔德什问，当素数阈值等于连续整数区间的长度时，不同光滑部分的个数是否始终超过区间长度的某个固定正比例。",
+      "statement": "是否存在一个绝对常数 $c>0$，使得对所有满足 $n>k\\ge 1$ 的整数 $n,k$，都有\n$$\n\\left|\\{a_{n+i}(k):1\\le i\\le k\\}\\right|>ck \\, ?\n$$",
+      "title": "埃尔德什关于不同光滑部分个数的线性下界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-232703-EB99-ErdosLinearLowerBoundForDistinctSmoothParts",
+  "review_scope": {
+    "boundary_cases": "Both endpoint indices are included. At cutoff one the only index is one and the smooth part is one, so the conjectured constant would have to lie strictly below one.",
+    "correspondence": {
+      "conclusion": "The finite image cardinality, cast to the real numbers, must strictly exceed a common positive real multiple of the block length.",
+      "correspondence": "The Lean product implements the first factor of the prime separation. The closed index interval, finite image and cardinality implement the distinct values counted in the conjecture.",
+      "definitions": "Equation One on page 353 and its continuation on page 354 put all prime factors at most the cutoff, with their full multiplicities, in the first factor of each consecutive integer.",
+      "hypotheses": "The block begins immediately after an integer strictly larger than the positive cutoff. Both the frozen statement and Lean apply to every such pair of integers.",
+      "reviewer": "site-review-5H8JnIdKUkxQVqD_FoPVFOkNkXqhd3w7KXuxtOVVQ2g",
+      "scope": "This is the linear lower bound conjecture on printed page 355. The preceding question seeks a duplicate in a longer block and is independently recorded.",
+      "source_statement": "The sentence beginning Finally I conjectured on printed page 355 asks for a uniform positive linear lower bound on the number of distinct smooth parts in the first block of indices."
+    },
+    "dependencies": "The target uses Mathlib natural number prime factors and factorization, finite set products and images, and real arithmetic. Equation One supplies the sole source definition needed for the proposition.",
+    "domains": "The cutoff, block start and indices can be represented by natural numbers because the original inequalities force positivity. The common constant and compared cardinality are interpreted in the real numbers.",
+    "nonvacuity": "Admissible starts exist for every positive cutoff. The interval has one index for each position in the block and its image is nonempty.",
+    "preparer": "site-publication-f94ae3dda96e0c1ba554fc9e96a7cc03304d4917",
+    "reviewer": "site-review-5H8JnIdKUkxQVqD_FoPVFOkNkXqhd3w7KXuxtOVVQ2g",
+    "source_sha256": "28a48132e2255b1b947cac86691d1982696d40f2dff19537e071df2e94389bf9",
+    "target_digest": "365a6334176470008a12933858f7dc5ec5d103d4f9ee27ccd1ad6df8233a88ae"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Page 355, the sentence beginning “Finally I conjectured” in the paragraph beginning “Another old and related conjecture of mine”. The decomposition is defined in Equation One at the end of page 353 and in the opening lines of page 354.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős restated his conjecture on page 355 and attributed the earlier statement to his 1981 paper, listed as the third reference on page 362.",
+    "revision": "f94ae3dda96e0c1ba554fc9e96a7cc03304d4917",
+    "sha256": "28a48132e2255b1b947cac86691d1982696d40f2dff19537e071df2e94389bf9"
+  },
+  "source_digest": "28a48132e2255b1b947cac86691d1982696d40f2dff19537e071df2e94389bf9",
+  "sources": {
+    "README.md": {
+      "sha256": "28a48132e2255b1b947cac86691d1982696d40f2dff19537e071df2e94389bf9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef erdosSmoothPart (k m : ℕ) : ℕ :=\n  (m.primeFactors.filter (fun p => p ≤ k)).prod (fun p => p ^ m.factorization p)\n\ndef wishpool_target_prop : Prop :=\n  ∃ c : ℝ, 0 < c ∧\n    ∀ n k : ℕ, 0 < k → k < n →\n      c * (k : ℝ) <\n        (((Finset.Icc 1 k).image (fun i => erdosSmoothPart k (n + i))).card : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "365a6334176470008a12933858f7dc5ec5d103d4f9ee27ccd1ad6df8233a88ae"
+  },
+  "target_id": "proposition"
+}

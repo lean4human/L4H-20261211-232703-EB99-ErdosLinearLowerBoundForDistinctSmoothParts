@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A prime equal to the cutoff is included. With no qualifying prime the product equals one.",
+      "clause": "smooth-part-definition",
+      "conclusion": "The product gives the largest divisor with every prime factor at most the cutoff. Its complementary factor contains only larger primes.",
+      "definitions": "Prime factorization supplies the full exponent. Filtering the prime factors by the cutoff gives precisely the first factor in Equation One.",
+      "dependencies": "Mathlib prime factors enumerate the prime divisors of the positive input and natural number factorization returns their multiplicities.",
+      "hypotheses": "The product is used on positive block entries because the start and cutoff are positive and the indices begin at one.",
+      "nonvacuity": "At cutoff two the entry four has smooth part four, exhibiting the full power of the qualifying prime.",
+      "quantifiers": "For each positive input and positive cutoff, take the product over the small prime divisors of that input.",
+      "scope_and_credit": "This clause formalizes the first factor of Erdős's decomposition on printed pages 353 and 354.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Cutoff one is included, and at every positive cutoff the start can be exactly one greater than the cutoff.",
+      "clause": "uniform-positive-constant",
+      "conclusion": "Each admissible block is required to satisfy the same lower bound with strict comparison and the same constant.",
+      "definitions": "The start is the integer immediately before the block and the cutoff is also the block length.",
+      "dependencies": "Natural number inequalities represent the admissible integer pairs. The constant is a real number for comparison with the scaled length.",
+      "hypotheses": "Positivity of the cutoff and its strict inequality with the start express precisely the integer domain in the frozen reading.",
+      "nonvacuity": "The cutoff one and start two form an admissible pair. Its one attained smooth part also forces any uniform constant below one.",
+      "quantifiers": "A single positive real constant is chosen before all natural number starts and cutoffs.",
+      "scope_and_credit": "Erdős asks for an absolute constant on page 355. The stated positive fraction gives the linear lower bound its intended content.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The final index is included and repeated values contribute only once. At cutoff one the cardinality equals one.",
+      "clause": "strict-distinct-count",
+      "conclusion": "The real cast of the image cardinality is strictly greater than the real constant times the cutoff.",
+      "definitions": "The closed finite interval supplies the indices. Its image identifies equal smooth parts and its cardinality counts the resulting distinct values.",
+      "dependencies": "The construction uses Mathlib finite set interval, image and cardinality, followed by the natural number embedding into the real numbers.",
+      "hypotheses": "The enclosing target requires a positive cutoff smaller than the start and a common positive multiplier.",
+      "nonvacuity": "Every admissible block has an index at one. The strict inequality asks for a positive proportion uniformly as the block length varies.",
+      "quantifiers": "For each admissible pair the cardinality counts all smooth parts attained at integer indices from one through the cutoff.",
+      "scope_and_credit": "This is Erdős's linear lower bound question on page 355. His reported weaker estimate and the adjacent repetition question are separately identified.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "aaea9665b1d7d0e4cc4d09f00e41bad1600902f1ba66115235bb78152d4bbc05",
+  "repository": "lean4human/L4H-20261211-232703-EB99-ErdosLinearLowerBoundForDistinctSmoothParts",
+  "reviewer_operation": "site-review-5H8JnIdKUkxQVqD_FoPVFOkNkXqhd3w7KXuxtOVVQ2g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the full sentence on printed page 355 and the definition it uses at the end of page 353 and opening of page 354. The target preserves the positive uniform constant, all consecutive blocks after a start greater than their positive length, both endpoints of the index interval, the full small prime powers, the count of distinct values and the strict linear bound. The neighboring repetition conjecture is a separate question. The following weaker estimate is partial evidence, and the third bibliography entry records the earlier work.",
+  "source_digest": "28a48132e2255b1b947cac86691d1982696d40f2dff19537e071df2e94389bf9",
+  "target_id": "proposition"
+}
