@@ -24,6 +24,30 @@
           "value": "当光滑阈值取区间长度时，此猜想问不同光滑部分的个数能否始终超过区间长度的某个固定正比例。"
         }
       },
+      "review": {
+        "boundary_cases": "Both endpoint indices are included. At cutoff one the only index is one and the smooth part is one, so the conjectured constant would have to lie strictly below one.",
+        "correspondence": {
+          "conclusion": "The finite image cardinality, cast to the real numbers, must strictly exceed a common positive real multiple of the block length.",
+          "correspondence": "The Lean product implements the first factor of the prime separation. The closed index interval, finite image and cardinality implement the distinct values counted in the conjecture.",
+          "definitions": "Equation One on page 353 and its continuation on page 354 put all prime factors at most the cutoff, with their full multiplicities, in the first factor of each consecutive integer.",
+          "hypotheses": "The block begins immediately after an integer strictly larger than the positive cutoff. Both the frozen statement and Lean apply to every such pair of integers.",
+          "reviewer": "site-review-5H8JnIdKUkxQVqD_FoPVFOkNkXqhd3w7KXuxtOVVQ2g",
+          "scope": "This is the linear lower bound conjecture on printed page 355. The preceding question seeks a duplicate in a longer block and is independently recorded.",
+          "source_statement": "The sentence beginning Finally I conjectured on printed page 355 asks for a uniform positive linear lower bound on the number of distinct smooth parts in the first block of indices."
+        },
+        "dependencies": "The target uses Mathlib natural number prime factors and factorization, finite set products and images, and real arithmetic. Equation One supplies the sole source definition needed for the proposition.",
+        "domains": "The cutoff, block start and indices can be represented by natural numbers because the original inequalities force positivity. The common constant and compared cardinality are interpreted in the real numbers.",
+        "evidence": {
+          "audit_sha256": "ef76bbecd7c83e43ad44629537466860ff1bfbdd653778ae2d4457454d73becc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "aaea9665b1d7d0e4cc4d09f00e41bad1600902f1ba66115235bb78152d4bbc05"
+        },
+        "nonvacuity": "Admissible starts exist for every positive cutoff. The interval has one index for each position in the block and its image is nonempty.",
+        "preparer": "site-publication-f94ae3dda96e0c1ba554fc9e96a7cc03304d4917",
+        "reviewer": "site-review-5H8JnIdKUkxQVqD_FoPVFOkNkXqhd3w7KXuxtOVVQ2g",
+        "source_sha256": "28a48132e2255b1b947cac86691d1982696d40f2dff19537e071df2e94389bf9",
+        "target_digest": "365a6334176470008a12933858f7dc5ec5d103d4f9ee27ccd1ad6df8233a88ae"
+      },
       "source": {
         "authors": [
           "Paul Erdős"
@@ -34,7 +58,7 @@
         "revision": "f94ae3dda96e0c1ba554fc9e96a7cc03304d4917",
         "sha256": "28a48132e2255b1b947cac86691d1982696d40f2dff19537e071df2e94389bf9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "365a6334176470008a12933858f7dc5ec5d103d4f9ee27ccd1ad6df8233a88ae"
     }
   }
